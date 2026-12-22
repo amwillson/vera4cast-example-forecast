@@ -6,7 +6,7 @@
 # To submit to another challenge, change these lines.
 project_id: vera4cast        # the challenge's project_id
 group: Water                 # the target group: VERA has a Water and a Meteorology group, each with its own targets
-theme: water                 # the prefix of the file names this example makes (any name works)
+theme: chla                 # the prefix of the file names this example makes (any name works)
 # The challenge's configuration file (challenge_configuration.yaml): a path, or an https://
 # address of the raw file (a git host's "raw" link). The scripts read the addresses they need
 # from it: the targets (the group's targets_parquet_file, or its targets_file), the sites

@@ -6,29 +6,28 @@
 # says how to choose, and `challenge check-model` checks them.
 challenge: vera4cast               # the challenge's project_id
 models:
-  - model_id: example_air2water   # must match the model_id in the file names
+  - model_id: example_amw_chla   # must match the model_id in the file names
     path: forecasts/               # where the forecast files are
-    long_name: Example reservoir water temperature model (GEFS air temperature regression)
+    long_name: Reservoir chlorophyll-a forecast (ARIMA)
     description: >-
-      At each reservoir, a linear regression of daily mean surface water temperature (Temp_C_mean_shallowest) on daily mean
-      2 m air temperature from the NOAA GEFS analysis, fitted to the past year. It is driven by the
-      31 members of the NOAA GEFS ensemble weather forecast (both read from dynamical.org), each member's air temperature
-      passed through the regression plus a draw from its residuals, to give a 31-member ensemble
-      forecast of water temperature. A deliberately simple model that shows the ensemble
-      submission format and how to read weather forecasts from dynamical.org.
-    code_url: https://github.com/LTREB-reservoirs/vera4cast-example-forecast
+      At each reservoir, an ARIMA of daily chlorophyll-a (at target depth, 1.5 and 1.6 m at Beaverdam and
+      Falling Creek, respectively) based on previous chlorophyll-a time series. There are no climate variables.
+      The model only uses the relationship between time points in the chlorophyll-a time series.
+      Uncertainty from process error (ARIMA residuals) is propagated into the forecast. A test of
+      the submission workflow.
+    code_url: https://github.com/amwillson/vera4cast-example-forecast
     # Optional. The challenge lists your name only if `public_contact` is yes; whatever you choose, the
     # model page names the owner of this repository by user name (here rqthomas), which is public anyway.
-    contact_name: Example Author
+    contact_name: Alyssa Willson
     public_contact: no
     model_type: empirical
-    dynamic: false
+    dynamic: true
     ic_uncertainty: false
     has_parameters: Yes and at least one is estimated from data
     parameter_uncertainty: false
     assimilation: false
-    uses_drivers: true
-    driver_uncertainty: true
+    uses_drivers: false
+    driver_uncertainty: false
     process_uncertainty: Yes and estimated from data
     obs_uncertainty: false
     structural_uncertainty: false
